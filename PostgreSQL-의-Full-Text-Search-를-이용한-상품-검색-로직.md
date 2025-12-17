@@ -120,7 +120,6 @@
     public long countFiltered(String keyword,
                               List<Long> categoryIds,
                               List<Long> brandIds) {
-        // 키워드가 없으면 일반 카운트 (QueryDSL)
         if (keyword == null || keyword.isBlank()) {
             Long count = queryFactory
                     .select(product.count())
@@ -133,7 +132,6 @@
             return count != null ? count : 0L;
         }
 
-        // 키워드가 있으면 FTS 카운트 (Native Query)
         String processedQuery = preprocessKeyword(keyword);
 
         StringBuilder sql = new StringBuilder("""
