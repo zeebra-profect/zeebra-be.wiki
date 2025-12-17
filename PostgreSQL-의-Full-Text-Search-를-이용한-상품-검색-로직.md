@@ -29,7 +29,7 @@
  따라서 Full-Text-Search를 사용하기로 정했기 때문에 PostgreSQL을 선택하게 되었다.
 
 ***
-### 로직 분리를 활용한 성능 향상
+### API분리를 활용한 성능 향상
  아래 코드는 검색어가 있을 때의 상품 검색 로직이다.
 
  검색어와 필터링 조건들을 파라미터 값으로 받고 해당하는 상품들을 리스트로 반환하는 구조이다.
@@ -92,3 +92,21 @@
  따라서 검색 API의 속도를 향상 시키기 위해 프론트에서 비동기 방식처럼 각각의 API를 동시에 호출하도록 프로세스를 변경하였다.
 
  또한 무한 스크롤 방식을 도입하여 COUNT 쿼리를 실행하지 않도록 로직을 변경하여 코드적으로 성능을 향상시켰다.
+
+### 쿼리 튜닝을 이용한 성능 향상
+
+ 아래의 코드는 `니트`라는 검색어로 상품을 검색했을 때의 쿼리 실행계획이다.
+``` sql
+explain analyze
+SELECT p.*
+FROM product p
+INNER JOIN product_search_document psd
+  ON p.id = psd.product_id
+WHERE psd.search_vector @@ to_tsquery('simple', '니트')
+  AND ts_rank(psd.search_vector, to_tsquery('simple', '니트')) >= 0.3
+ORDER BY
+  ts_rank(psd.search_vector, to_tsquery('simple', '니트')) DESC,
+  p.review_count DESC,
+  p.id DESC
+LIMIT 10;
+```
