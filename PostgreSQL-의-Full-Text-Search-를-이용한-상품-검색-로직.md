@@ -81,3 +81,5 @@
 
  전체적인 상품 검색 흐름도이다.
 
+ 
+<img width="798" height="467" alt="image" src="https://github.com/user-attachments/assets/4eae3601-f9fd-441e-a782-6469d2dca541" />
