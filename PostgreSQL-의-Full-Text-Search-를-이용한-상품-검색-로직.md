@@ -9,7 +9,7 @@
 
 
 ***
-### ❓ 왜 Full-Text-Search 를 사용했는가?
+### ❓ 왜 Full-Text-Search를 사용했는가?
  SQL의 %LIKE% 연산자는 문자열 패턴에 대해서만 매칭을 한다.
 
  또한 인덱스를 타지 못하고 매 요청마다 수천만건의 데이터에 대해 Full-Table-Scan이 일어나는데, 이는 상품 조회에 맞지 않는 설계라고 생각했다.
@@ -21,13 +21,59 @@
 
 
 ***
-
 ### ❓ 왜 PostgreSQL을 사용했는가?
- PostgreSQL의 옵티마이저는 다른 연산자들과 같이 Full-Text-Search 도 하나의 비용으로 계산하여 처리하기 때문에 실행 계획이 안정적이다.
+ PostgreSQL의 옵티마이저는 다른 연산자들과 같이 Full-Text-Search도 하나의 비용으로 계산하여 처리하기 때문에 실행 계획이 안정적이다.
 
  반면 MySQL의 경우 Full-Text-Search를 특수 연산자로 취급해 limit이 바뀌거나 데이터의 양이 바뀜에 따라 실행계획이 쉽게 바뀌는 문제가 생기게 된다.
 
- 따라서 Full-Text-Search 를 사용하기로 정했기 때문에 PostgreSQL을 선택하게 되었다.
+ 따라서 Full-Text-Search를 사용하기로 정했기 때문에 PostgreSQL을 선택하게 되었다.
 
 ***
+### Full-Text-Search를 이용한 상품 겅색
+ MVP 에서 구현한 상품 검색 로직이다.
+```
+    private List<Product> searchWithKeyword(String keyword,
+                                            List<Long> categoryIds,
+                                            List<Long> brandIds,
+                                            Pageable pageable,
+                                            ProductSort productSort) {
+        String processedQuery = preprocessKeyword(keyword);
 
+        // 동적 SQL 생성
+        StringBuilder sql = new StringBuilder("""
+            SELECT p.*
+            FROM product p
+            INNER JOIN product_search_document psd ON p.id = psd.product_id
+            WHERE psd.search_vector @@ to_tsquery('simple', :query)
+            AND ts_rank(psd.search_vector, to_tsquery('simple', :query)) >= 0.3
+            """);
+
+        // 동적 WHERE 조건 추가
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            sql.append(" AND p.category_id IN :categoryIds");
+        }
+        if (brandIds != null && !brandIds.isEmpty()) {
+            sql.append(" AND p.brand_id IN :brandIds");
+        }
+
+        // 동적 ORDER BY
+        sql.append(" ORDER BY ");
+        sql.append(buildNativeOrderClause(productSort));
+
+        // 쿼리 실행
+        Query query = em.createNativeQuery(sql.toString(), Product.class);
+        query.setParameter("query", processedQuery);
+
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            query.setParameter("categoryIds", categoryIds);
+        }
+        if (brandIds != null && !brandIds.isEmpty()) {
+            query.setParameter("brandIds", brandIds);
+        }
+
+        return query
+                .setFirstResult((int) pageable.getOffset())
+                .setMaxResults(pageable.getPageSize())
+                .getResultList();
+    }
+```
