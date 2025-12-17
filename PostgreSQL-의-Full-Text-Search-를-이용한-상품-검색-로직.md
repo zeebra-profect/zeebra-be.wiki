@@ -39,7 +39,6 @@
                                             ProductSort productSort) {
         String processedQuery = preprocessKeyword(keyword);
 
-        // 동적 SQL 생성
         StringBuilder sql = new StringBuilder("""
             SELECT p.*
             FROM product p
@@ -48,7 +47,6 @@
             AND ts_rank(psd.search_vector, to_tsquery('simple', :query)) >= 0.3
             """);
 
-        // 동적 WHERE 조건 추가
         if (categoryIds != null && !categoryIds.isEmpty()) {
             sql.append(" AND p.category_id IN :categoryIds");
         }
@@ -56,11 +54,9 @@
             sql.append(" AND p.brand_id IN :brandIds");
         }
 
-        // 동적 ORDER BY
         sql.append(" ORDER BY ");
         sql.append(buildNativeOrderClause(productSort));
 
-        // 쿼리 실행
         Query query = em.createNativeQuery(sql.toString(), Product.class);
         query.setParameter("query", processedQuery);
 
