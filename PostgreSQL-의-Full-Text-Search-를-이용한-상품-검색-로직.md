@@ -138,8 +138,11 @@ Sleep : 1s
 <img width="994" height="348" alt="image" src="https://github.com/user-attachments/assets/15bfe725-b808-48ba-b88c-4af019f59079" />
 
 
+ P95가 `26.16s`에서 `3.12s`로 88% 향상되었다.
 
+ 하지만 아직 목표한 P95에 도달하지 못하였고 만족할 수 있는 수치가 아니다.
 
+### 쿼리 튜닝을 이용한 성능 향상
 
  아래의 코드는 `니트`라는 검색어로 상품을 검색했을 때의 쿼리와 그 실행계획이다.
 ``` sql
