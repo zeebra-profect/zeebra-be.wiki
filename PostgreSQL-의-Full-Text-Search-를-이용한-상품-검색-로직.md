@@ -249,5 +249,14 @@ FETCH FIRST 10 ROWS ONLY;
 <img width="994" height="343" alt="image" src="https://github.com/user-attachments/assets/b0286232-055d-4d3e-ab56-e9ce376801d3" />
 
 
-앞서 개별 쿼리 실행시간은 이전보다 약 2.3배 빨라졌는데 P95를 보게 되면 4.35s로 오히려 증가한걸 볼 수 있다.
+ 앞서 개별 쿼리 실행시간은 이전보다 약 2.3배 빨라졌는데 P95를 보게 되면 4.35s로 오히려 증가한걸 볼 수 있다.
 
+ 왜 부하 테스트에서의 성능이 감소했을까?
+
+ 아래는 성능 테스트시에 도커의 CPU 사용률을 나타내는 그래프이다.
+
+<img width="485" height="220" alt="image" src="https://github.com/user-attachments/assets/397d4a90-2393-420e-9b0c-4e983528d96a" />
+
+ 위 그래프와 같이 성능테스트를 실행할 때 PostgreSQL의 CPU 사용률이 800% 까지 치솟게 된다.
+
+ 
