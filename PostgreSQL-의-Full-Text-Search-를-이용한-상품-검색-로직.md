@@ -115,10 +115,12 @@ LIMIT 10;
 
 <img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/4b27df8f-7f28-4da8-a452-56a431f6541f" />
 
+
  위의 실행 계획을 보면 `Worker 0` 과 `Worker 1` 에서 메모리가 부족하여 디스크 I/O 가 일어나는걸 확인할 수 있다.
  
  메모리가 부족하여 문제가 생긴다면 메모리를 늘리면 되지 않는가?
 
  검색 로직을 실행할 때 PostgreSQL의 `work_mem`을 기본값인 4MB 에서 8MB로 늘렸다.
+
 
 <img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/45374996-43c5-4ff3-af2f-560446878b07" />
