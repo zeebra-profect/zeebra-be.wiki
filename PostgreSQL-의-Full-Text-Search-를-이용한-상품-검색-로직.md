@@ -199,3 +199,38 @@ LIMIT 10;
 
  그러면 정렬할 데이터의 양이 많아서 문제가 생긴다면 데이터의 양을 줄인다면 어떨까?
 
+#### 2) 일부만 추출해서 정렬한다
+
+ 앞선 쿼리 실행 계획을 보면 정랼을 하는 `Product`의 개수가 3만9천개 이상이었다.
+
+ 이 많은 상품들을 정렬을 하는데 너무 많은 시간이 들었기 때문에 비지니스 로직을 변경하여 유사도 점수가 높음 사우이 1000개의 상품만 뽑아서 보여주는 로직으로 변경을 하였다.
+
+``` sql
+explain analyze
+WITH top_matches AS (
+    SELECT
+        psd.product_id,
+        ts_rank(psd.search_vector, to_tsquery('simple', '니트:*')) AS rank
+    FROM
+        product_search_document psd
+    WHERE
+        psd.search_vector @@ to_tsquery('simple', '니트:*')
+        AND ts_rank(psd.search_vector, to_tsquery('simple', '니트:*')) >= 0.3
+    ORDER BY
+        rank DESC
+    LIMIT 1000
+)
+SELECT
+    p.*
+FROM
+    top_matches tm
+INNER JOIN
+    product p ON p.id = tm.product_id
+WHERE
+    1 = 1
+ORDER BY
+    tm.rank DESC,
+    p.review_count DESC,
+    p.id DESC
+FETCH FIRST 10 ROWS ONLY;
+```
