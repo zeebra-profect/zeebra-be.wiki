@@ -16,7 +16,7 @@
 ### ❓ 왜 PostgreSQL을 사용했는가?
  PostgreSQL의 옵티마이저는 다른 연산자들과 같이 Full-Text-Search 도 하나의 비용으로 계산하여 처리하기 때문에 실행 계획이 안정적이다.
 
- 반면 MySQL의 옵티마이저는 Full-Text-Search를 특수 연산자로 처리하여 limit 이 바뀌던가 데이터의 양이 바뀜에 따라 실행계획이 쉽게 바뀌는 문제가 생기게 된다.
+ 반면 MySQL의 경우 Full-Text-Search를 특수 연산자로 취급해 limit이 바뀌던가 데이터의 양이 바뀜에 따라 실행계획이 쉽게 바뀌는 문제가 생기게 된다.
 
  따라서 Full-Text-Search 를 사용하기로 정했기 때문에 PostgreSQL을 선택하게 되었다.
 
