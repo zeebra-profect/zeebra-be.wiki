@@ -116,6 +116,12 @@ LIMIT 10;
 <img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/4b27df8f-7f28-4da8-a452-56a431f6541f" />
 
 
+
+
+
+
+
+
  위의 실행 계획을 보면 `Worker 0` 과 `Worker 1` 에서 메모리가 부족하여 디스크 I/O 가 일어나는걸 확인할 수 있다.
  
  메모리가 부족하여 문제가 생긴다면 메모리를 늘리면 되지 않는가?
