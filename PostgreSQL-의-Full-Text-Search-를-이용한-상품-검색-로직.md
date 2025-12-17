@@ -3,7 +3,7 @@
 
  물론 모든 기능이 중요하고 빠른 속도를 요하지만 그중에서도 `상품 목록 조회`가 상당 부분 중요하다고 말할 수 있을것 같다.
 
- 많은 사용자들이 키워드를 입력하고 해당하는 상품들의 목록 중 사진, 가격 등등의 각자의 조건에 충족하는 상품에 대해 상세 조회를 한다.
+ 많은 사용자들이 키워드를 입력하고 해당하는 상품들의 목록 중 사진, 가격 등등의 각자의 조건에 맞는 상품에 대해 상세 조회를 한다.
 
  따라서 사용자 친화적인 서비스를 만들기 위해서는 검색의 정확성과 속도가 중요하다 생각하고 검색 성능에 대한 향상을 위해 노력했다.
 
@@ -75,115 +75,9 @@
                 .getResultList();
     }
 ```
- 
- 아래는 검색한 조건의 상품들에 해당하는 브랜드 목록을 반환하는 코드이다. (카테고리도 아래의 코드와 같은 로직)
+ 브랜드/카테고리 리스트 반환 로직은 위와 유사하게 DISTINCT와 JOIN을 사용해 구현했다.
 
-``` java
-    public List<Brand> filteredBrand(String keyword,
-                                     List<Long> categoryIds,
-                                     List<Long> brandIds) {
-        String processedQuery = preprocessKeyword(keyword);
+ 전체 상품 개수는 COUNT(*) 쿼리로 별도 처리하였다.
 
-        StringBuilder sql = new StringBuilder("""
-            SELECT DISTINCT b.*
-            FROM brand b
-            INNER JOIN product_search_document psd ON b.id = psd.brand_id
-            WHERE psd.search_vector @@ to_tsquery('simple', :query)
-            """);
+ 전체적인 상품 검색 흐름도이다.
 
-        if (categoryIds != null && !categoryIds.isEmpty()) {
-            sql.append(" AND psd.category_id IN :categoryIds");
-        }
-        if (brandIds != null && !brandIds.isEmpty()) {
-            sql.append(" AND b.id IN :brandIds");
-        }
-
-        sql.append(" ORDER BY b.id ASC");
-
-        Query query = em.createNativeQuery(sql.toString(), Brand.class);
-        query.setParameter("query", processedQuery);
-
-        if (categoryIds != null && !categoryIds.isEmpty()) {
-            query.setParameter("categoryIds", categoryIds);
-        }
-        if (brandIds != null && !brandIds.isEmpty()) {
-            query.setParameter("brandIds", brandIds);
-        }
-
-        return query.getResultList();
-    }
-```
-
- 아래는 검색 결과로 나온 상품들의 전체 개수를 구하는 코드이다.
-
-``` java
-    public long countFiltered(String keyword,
-                              List<Long> categoryIds,
-                              List<Long> brandIds) {
-        if (keyword == null || keyword.isBlank()) {
-            Long count = queryFactory
-                    .select(product.count())
-                    .from(product)
-                    .where(
-                            findByBrandId(brandIds),
-                            findByCategoryId(categoryIds)
-                    )
-                    .fetchOne();
-            return count != null ? count : 0L;
-        }
-
-        String processedQuery = preprocessKeyword(keyword);
-
-        StringBuilder sql = new StringBuilder("""
-            SELECT COUNT(*)
-            FROM product p
-            INNER JOIN product_search_document psd ON p.id = psd.product_id
-            WHERE psd.search_vector @@ to_tsquery('simple', :query)
-            AND ts_rank(psd.search_vector, to_tsquery('simple', :query)) >= 0.3
-            """);
-
-        if (categoryIds != null && !categoryIds.isEmpty()) {
-            sql.append(" AND p.category_id IN :categoryIds");
-        }
-        if (brandIds != null && !brandIds.isEmpty()) {
-            sql.append(" AND p.brand_id IN :brandIds");
-        }
-
-        Query query = em.createNativeQuery(sql.toString());
-        query.setParameter("query", processedQuery);
-
-        if (categoryIds != null && !categoryIds.isEmpty()) {
-            query.setParameter("categoryIds", categoryIds);
-        }
-        if (brandIds != null && !brandIds.isEmpty()) {
-            query.setParameter("brandIds", brandIds);
-        }
-
-        return ((Number) query.getSingleResult()).longValue();
-    }
-```
-
- 아래의 코드는 상품 아이디와 최저가를 Map으로 가져오는 로직이다.
-
-``` java
-    public Map<Long, BigDecimal> lowPriceOfProductList(List<Long> productIds) {
-        if (productIds == null || productIds.isEmpty()) {
-            return Collections.emptyMap();
-        }
-
-        List<Tuple> fetch = queryFactory
-                .select(sales.price.min(),
-                        productOption.productId)
-                .from(productOption)
-                .join(sales).on(sales.productOptionId.eq(productOption.id))
-                .where(productOption.productId.in(productIds))
-                .groupBy(productOption.productId)
-                .fetch();
-
-        return fetch.stream()
-                .collect(Collectors.toMap(
-                        tuple -> tuple.get(productOption.productId),
-                        tuple -> tuple.get(sales.price.min())
-                ));
-    }
-```
