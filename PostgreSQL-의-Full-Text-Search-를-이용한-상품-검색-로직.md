@@ -31,6 +31,8 @@
 ***
 ### Full-Text-Search를 이용한 상품 검색
  아래 로직은 검색어가 있을 때의 상품 검색 로직이다.
+
+ 검색어와 필터링 조건들을 파라미터 값으로 받고 해당하는 상품들을 리스트로 반환하는 구조이다.
 ``` java
     private List<Product> searchWithKeyword(String keyword,
                                             List<Long> categoryIds,
@@ -73,7 +75,6 @@
                 .getResultList();
     }
 ```
- 검색어와 필터링 조건들을 파라미터 값으로 받고 해당하는 상품들을 리스트로 반환하는 구조이다.
  
  아래는 검색한 조건의 상품들에 해당하는 브랜드 목록을 반환하는 코드이다. (카테고리도 아래의 코드와 같은 로직)
 
