@@ -73,4 +73,41 @@
                 .getResultList();
     }
 ```
+ 검색어와 필터링 조건들을 파라미터 값으로 받고 해당하는 상품들을 리스트로 반환하는 구조이다.
  
+ 아래는 검색한 조건의 상품들에 해당하는 브랜드 목록을 반환하는 코드이다. (카테고리도 아래의 코드와 같은 로직)
+
+``` java
+    public List<Brand> filteredBrand(String keyword,
+                                     List<Long> categoryIds,
+                                     List<Long> brandIds) {
+        String processedQuery = preprocessKeyword(keyword);
+
+        StringBuilder sql = new StringBuilder("""
+            SELECT DISTINCT b.*
+            FROM brand b
+            INNER JOIN product_search_document psd ON b.id = psd.brand_id
+            WHERE psd.search_vector @@ to_tsquery('simple', :query)
+            """);
+
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            sql.append(" AND psd.category_id IN :categoryIds");
+        }
+        if (brandIds != null && !brandIds.isEmpty()) {
+            sql.append(" AND b.id IN :brandIds");
+        }
+
+        sql.append(" ORDER BY b.id ASC");
+
+        Query query = em.createNativeQuery(sql.toString(), Brand.class);
+        query.setParameter("query", processedQuery);
+
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            query.setParameter("categoryIds", categoryIds);
+        }
+        if (brandIds != null && !brandIds.isEmpty()) {
+            query.setParameter("brandIds", brandIds);
+        }
+
+        return query.getResultList();
+    }
