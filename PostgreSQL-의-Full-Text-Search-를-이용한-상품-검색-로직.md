@@ -246,4 +246,8 @@ FETCH FIRST 10 ROWS ONLY;
  아래는 위에서 실행했던 부하 테스트를 실행했을때의 그라파나 지표이다.
 
 
-<img width="994" height="353" alt="image" src="https://github.com/user-attachments/assets/4c58682b-f8b2-4b26-8f56-e1a4b59d864f" />
+<img width="994" height="343" alt="image" src="https://github.com/user-attachments/assets/b0286232-055d-4d3e-ab56-e9ce376801d3" />
+
+
+앞서 개별 쿼리 실행시간은 이전보다 약 2.3배 빨라졌는데 P95를 보게 되면 4.35s로 오히려 증가한걸 볼 수 있다.
+
