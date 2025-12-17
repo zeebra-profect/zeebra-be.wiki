@@ -205,6 +205,7 @@ LIMIT 10;
 
  이 많은 상품들을 정렬을 하는데 너무 많은 시간이 들었기 때문에 비지니스 로직을 변경하여 유사도 점수가 높음 사우이 1000개의 상품만 뽑아서 보여주는 로직으로 변경을 하였다.
 
+ 아래의 코드는 `니트`라는 검색어로 상품을 검색했을 때의 변경된 쿼리와 그 실행계획이다.
 ``` sql
 explain analyze
 WITH top_matches AS (
@@ -234,3 +235,5 @@ ORDER BY
     p.id DESC
 FETCH FIRST 10 ROWS ONLY;
 ```
+
+<img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/a4f29539-1223-49e0-a766-de56eec8c2ec" />
