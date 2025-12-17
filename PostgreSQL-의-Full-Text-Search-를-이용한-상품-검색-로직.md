@@ -116,12 +116,6 @@ LIMIT 10;
 <img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/4b27df8f-7f28-4da8-a452-56a431f6541f" />
 
 
-
-
-
-
-
-
  위의 실행 계획을 보면 `Worker 0` 과 `Worker 1` 에서 메모리가 부족하여 디스크 I/O 가 일어나는걸 확인할 수 있다.
  
  메모리가 부족하여 문제가 생긴다면 메모리를 늘리면 되지 않는가?
@@ -130,3 +124,8 @@ LIMIT 10;
 
 
 <img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/45374996-43c5-4ff3-af2f-560446878b07" />
+
+
+ 메모리를 늘렸지만 오히려 느려졌다. 왜?
+
+ 메모리가 늘어나서 디스크I/O 는 막았지만, 정렬 알고리즘이 기존 `External Merge Sort` 에서 `Quick Sort`로 변경되었다.
