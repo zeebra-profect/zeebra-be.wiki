@@ -236,4 +236,14 @@ ORDER BY
 FETCH FIRST 10 ROWS ONLY;
 ```
 
-<img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/a4f29539-1223-49e0-a766-de56eec8c2ec" />
+<img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/3c8ad5c0-da32-4543-aa18-b9841834d352" />
+
+ 
+ 위 쿼리 실행 계획에서의 실행 시간을 보면 153ms 로 기존 362ms 보다 57.8% 감소. 약 2.3배 빨라졌다.
+
+ 개별 쿼리의 실행 시간은 많이 성공적이다.
+
+ 아래는 위에서 실행했던 부하 테스트를 실행했을때의 그라파나 지표이다.
+
+
+<img width="994" height="353" alt="image" src="https://github.com/user-attachments/assets/4c58682b-f8b2-4b26-8f56-e1a4b59d864f" />
