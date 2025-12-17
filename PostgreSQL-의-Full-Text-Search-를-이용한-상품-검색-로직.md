@@ -11,6 +11,14 @@
 ### ❓ 왜 Full-Text-Search 를 사용했는가?
  JAVA 내장 함수인 %LIKE% 함수는 문자열 패턴에 대해서만 매칭을 하기 때문에 정밍한 검색에서의 차이가 발생한다고 생각했다.
 
- 때문에 MVP과정에서 Full-Text_Search 를 사용했다.
+ 때문에 MVP과정에서 Full-Text_Search를 사용했다.
 
 ### ❓ 왜 PostgreSQL을 사용했는가?
+ PostgreSQL의 옵티마이저는 다른 연산자들과 같이 Full-Text-Search 도 하나의 비용으로 계산하여 처리하기 때문에 실행 계획이 안정적이다.
+
+ 반면 MySQL의 옵티마이저는 Full-Text-Search를 특수 연산자로 처리하여 limit 이 바뀌던가 데이터가의 양이 바뀜에 따라 실행계획이 쉽게 바뀌는 문제가 생기게 된다.
+
+ 따라서 Full-Text-Search 를 사용하기로 정했기 때문에 PostgreSQL을 선택하게 되었다.
+
+***
+
