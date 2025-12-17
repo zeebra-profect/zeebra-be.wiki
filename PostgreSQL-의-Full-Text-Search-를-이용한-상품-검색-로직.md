@@ -138,7 +138,7 @@ Sleep : 1s
 <img width="994" height="348" alt="image" src="https://github.com/user-attachments/assets/15bfe725-b808-48ba-b88c-4af019f59079" />
 
 
- P95가 `26.16s`에서 `3.12s`로 88% 향상되었다.
+ P95가 `26.16s`에서 `3.12s`로 8.4배 빨라진걸 확인할 수 있다.
 
  하지만 아직 목표한 P95에 도달하지 못하였고 만족할 수 있는 수치가 아니다.
 
@@ -239,7 +239,7 @@ FETCH FIRST 10 ROWS ONLY;
 <img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/3c8ad5c0-da32-4543-aa18-b9841834d352" />
 
  
- 위 쿼리 실행 계획에서의 실행 시간을 보면 153ms 로 기존 362ms 보다 57.8% 감소. 약 2.3배 빨라졌다.
+ 위 쿼리 실행 계획에서의 실행 시간을 보면 153ms 로 기존 362ms 보다 약 2.3배 빨라졌다.
 
  개별 쿼리의 실행 시간은 많이 성공적이다.
 
@@ -253,10 +253,25 @@ FETCH FIRST 10 ROWS ONLY;
 
  왜 부하 테스트에서의 성능이 감소했을까?
 
- 아래는 성능 테스트시에 도커의 CPU 사용률을 나타내는 그래프이다.
+ 아래는 성능 테스트시 PostgreSQL의 CPU 사용률을 나타내는 그래프이다.
 
 <img width="485" height="220" alt="image" src="https://github.com/user-attachments/assets/397d4a90-2393-420e-9b0c-4e983528d96a" />
 
  위 그래프와 같이 성능테스트를 실행할 때 PostgreSQL의 CPU 사용률이 800% 까지 치솟게 된다.
 
- 
+ 결국 개별 쿼리의 실행 시간은 향상되었지만 DB내에서 동적 연산과 그 결과를 정렬하는 과정이 일어나면서 동시에 많은 요청을 처리할 때 CPU 과부하가 걸려 성능이 나빠지게 된것이다.
+
+ 그러면 동적 연산을 제외하고 Full-Text-Search에서 제공하는 형태소 분석기만을 사용해서 상품 검색을 구현해보자.
+
+
+<img width="994" height="351" alt="image" src="https://github.com/user-attachments/assets/b7a52d76-062b-485d-a71d-9fb610540a26" />
+
+ P95가 207ms로 기존 3.12s 보다 15.1배 향상된걸 볼 수 있다.
+
+ P95도 목표치에 도달 했고 성능 지표만 봤을때는 만족스러운 결과일 수 있다.
+
+ 하지만 검색 결과에 대한 정확도가 현저히 떨어지는 이 결과를 과연 검색이라고 받아들일 수 있을까?
+
+ 사용자에게 정확한 검색 결과와 빠른 검색 속도까지 제공하기 위해서는 Full-Text-Search만으로는 부족하다는것을 느꼈고 더 넓은 검색 엔진의 필요성을 느꼈다.
+
+ 때문에 RDB에서의 검색이 아닌 Elastic-Search로 마이그레이션을 하기로 결정했다. 
