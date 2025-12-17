@@ -111,4 +111,4 @@ ORDER BY
 LIMIT 10;
 ```
 
-<img width="994" height="629" alt="image" src="https://github.com/user-attachments/assets/4b27df8f-7f28-4da8-a452-56a431f6541f" />
+<img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/4b27df8f-7f28-4da8-a452-56a431f6541f" />
