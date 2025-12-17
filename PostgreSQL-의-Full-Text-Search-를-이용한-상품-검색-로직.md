@@ -116,7 +116,29 @@ Sleep : 1s
 
 ```
 
+ 아래는 성능테스트에 대한 그라파나 지표이다.
+
+
 <img width="994" height="354" alt="image" src="https://github.com/user-attachments/assets/1cb8d3e8-6a1c-49ae-8a56-09dfc2cbc7d6" />
+
+ P95가 26s를 넘기고 있고 에러도 치솟고 있다.
+
+
+<img width="917" height="259" alt="image" src="https://github.com/user-attachments/assets/b0197570-5912-4863-bced-ed9adff384ec" />
+
+ 위 지표를 보면 active HikariCP 풀이 10개이고 pending 되는 HikariCP 풀이 86개까지 오르는걸 볼 수 있다.
+
+ 정리하자면 HikariCP Pool 기본값이 10개인데 요청이 너무 많아서 대기하다 오류가 나게 된것이다.
+
+ HikariCP Pool이 적어서 문제라면 늘리면 되지 않는가?
+
+ 기본값 10에서 50으로 늘렸다.
+
+
+<img width="994" height="348" alt="image" src="https://github.com/user-attachments/assets/15bfe725-b808-48ba-b88c-4af019f59079" />
+
+
+
 
 
  아래의 코드는 `니트`라는 검색어로 상품을 검색했을 때의 쿼리와 그 실행계획이다.
