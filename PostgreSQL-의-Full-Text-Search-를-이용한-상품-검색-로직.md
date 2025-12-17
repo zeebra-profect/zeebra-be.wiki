@@ -30,7 +30,7 @@
 
 ***
 ### Full-Text-Search를 이용한 상품 검색
- 아래 로직은 검색어가 있을 때의 상품 검색 로직이다.
+ 아래 코드는 검색어가 있을 때의 상품 검색 로직이다.
 
  검색어와 필터링 조건들을 파라미터 값으로 받고 해당하는 상품들을 리스트로 반환하는 구조이다.
 ``` java
@@ -112,3 +112,80 @@
 
         return query.getResultList();
     }
+```
+
+ 아래는 검색 결과로 나온 상품들의 전체 개수를 구하는 코드이다.
+
+``` java
+    public long countFiltered(String keyword,
+                              List<Long> categoryIds,
+                              List<Long> brandIds) {
+        // 키워드가 없으면 일반 카운트 (QueryDSL)
+        if (keyword == null || keyword.isBlank()) {
+            Long count = queryFactory
+                    .select(product.count())
+                    .from(product)
+                    .where(
+                            findByBrandId(brandIds),
+                            findByCategoryId(categoryIds)
+                    )
+                    .fetchOne();
+            return count != null ? count : 0L;
+        }
+
+        // 키워드가 있으면 FTS 카운트 (Native Query)
+        String processedQuery = preprocessKeyword(keyword);
+
+        StringBuilder sql = new StringBuilder("""
+            SELECT COUNT(*)
+            FROM product p
+            INNER JOIN product_search_document psd ON p.id = psd.product_id
+            WHERE psd.search_vector @@ to_tsquery('simple', :query)
+            AND ts_rank(psd.search_vector, to_tsquery('simple', :query)) >= 0.3
+            """);
+
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            sql.append(" AND p.category_id IN :categoryIds");
+        }
+        if (brandIds != null && !brandIds.isEmpty()) {
+            sql.append(" AND p.brand_id IN :brandIds");
+        }
+
+        Query query = em.createNativeQuery(sql.toString());
+        query.setParameter("query", processedQuery);
+
+        if (categoryIds != null && !categoryIds.isEmpty()) {
+            query.setParameter("categoryIds", categoryIds);
+        }
+        if (brandIds != null && !brandIds.isEmpty()) {
+            query.setParameter("brandIds", brandIds);
+        }
+
+        return ((Number) query.getSingleResult()).longValue();
+    }
+```
+
+ 아래의 코드는 상품 아이디와 최저가를 Map으로 가져오는 로직이다.
+
+``` java
+    public Map<Long, BigDecimal> lowPriceOfProductList(List<Long> productIds) {
+        if (productIds == null || productIds.isEmpty()) {
+            return Collections.emptyMap();
+        }
+
+        List<Tuple> fetch = queryFactory
+                .select(sales.price.min(),
+                        productOption.productId)
+                .from(productOption)
+                .join(sales).on(sales.productOptionId.eq(productOption.id))
+                .where(productOption.productId.in(productIds))
+                .groupBy(productOption.productId)
+                .fetch();
+
+        return fetch.stream()
+                .collect(Collectors.toMap(
+                        tuple -> tuple.get(productOption.productId),
+                        tuple -> tuple.get(sales.price.min())
+                ));
+    }
+```
