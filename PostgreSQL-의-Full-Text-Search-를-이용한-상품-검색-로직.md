@@ -95,7 +95,7 @@
 
 ### 쿼리 튜닝을 이용한 성능 향상
 
- 아래의 코드는 `니트`라는 검색어로 상품을 검색했을 때의 쿼리 실행계획이다.
+ 아래의 코드는 `니트`라는 검색어로 상품을 검색했을 때의 쿼리와 그 실행계획이다.
 ``` sql
 explain analyze
 SELECT p.*
@@ -110,3 +110,5 @@ ORDER BY
   p.id DESC
 LIMIT 10;
 ```
+
+<img width="2322" height="1218" alt="image" src="https://github.com/user-attachments/assets/4b27df8f-7f28-4da8-a452-56a431f6541f" />
