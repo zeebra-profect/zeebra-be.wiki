@@ -31,7 +31,7 @@
 ***
 ### Full-Text-Search를 이용한 상품 겅색
  MVP 에서 구현한 상품 검색 로직이다.
-```
+``` java
     private List<Product> searchWithKeyword(String keyword,
                                             List<Long> categoryIds,
                                             List<Long> brandIds,
