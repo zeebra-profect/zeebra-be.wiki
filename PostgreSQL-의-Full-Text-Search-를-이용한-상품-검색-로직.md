@@ -82,7 +82,7 @@
  아래는 상품 검색 흐름도이다.
  
 
-<img width="798" height="467" alt="image" src="https://github.com/user-attachments/assets/4eae3601-f9fd-441e-a782-6469d2dca541" />
+<img width="994" height="629" alt="image" src="https://github.com/user-attachments/assets/03d77a7a-8c26-42cd-bf93-549abba742c6" />
 
 
  위 흐름도와 같이 해당 과정을 하나의 트랜잭션 단위로 묶어 하나의 API로 호출하여 사용하였다.
