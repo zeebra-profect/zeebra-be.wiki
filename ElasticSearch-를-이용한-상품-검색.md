@@ -3,11 +3,11 @@
 
 
 ``` text
-목표 :                                                                                    Test 환경 :
+목표 :                                                                          Test 환경 :
                                  
-VUS : 100                                                                                 WAS : EC2 / m5a.xlarge(4CPU, 16GIB)  
+VUS : 100                                                                       WAS : EC2 / m5a.xlarge(4CPU, 16GIB)  
 
-P95 : 2s                                                                                  ElasticSearch : EC2 / m5.large(2vCPU, 8GIB)
+P95 : 2s                                                                        ElasticSearch : EC2 / m5.large(2vCPU, 8GIB)
 
 Sleep : 1s ~ 3s                                       
 
