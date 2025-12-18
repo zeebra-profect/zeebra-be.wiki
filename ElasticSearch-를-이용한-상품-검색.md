@@ -7,7 +7,7 @@ VUS : 100                                         WAS : EC2 / m5a.xlarge(4CPU, 1
 
 P95 : 2s                                          ElasticSearch : EC2 / m5.large(2vCPU, 8GIB)
 
-Sleep : 1s ~ 3s                                       
+Sleep : 1s ~ 3s                                   Elastic 구성 : 1 cluster - 1 data node - 1 primary shard
 
 상품 데이터 개수 : 1000만
 
@@ -30,4 +30,16 @@ Sleep : 1s ~ 3s
 
  이와같이 사용되는 스레드의 개수가 4개이다.
 
- `Search Thread Pool`의 개수는 CPU의 코어 수에 비례하는데 현재 EC2는 2코어의 CPU를 사용하고 있기 때문에 스레드의 개수가 적어진 것이다.
+ `Search Thread Pool`의 개수는 CPU의 코어 수에 비례하는데 현재 2코어 CPU를 사용하고 있기 때문에 스레드의 개수가 적어진 것이고 사용되는 스레드가 적으니 동시에 처리할 수 있는 작업량도 줄어들었다.
+
+ 스레드풀의 설정값을 늘릴 수 있지만 CPU코어가 낮은데 강제로 스레드를 늘린다고 처리량이 빨라지지 않을것이라 생각했고 많은 요청을 분산시키기 위해 노드를 늘리는 방법을 생각했다.
+
+***
+
+### AWS OpenSearch Service로 마이그레이션
+
+ AWS 서버에서 EC2를 띄워 ElasticSearch을 사용한다면 노드의 추가/삭제, JVM Heap, GC 등 수동 관리가 필요하지만 OpenSearch Service 에서는 이러한 관리를 자동으로 해주기 때문에 운영 부담이 훨씬 적다.
+
+ 따라서 AWS OpenSearch Service로 마이그레이션을 결정했다.
+
+ 
