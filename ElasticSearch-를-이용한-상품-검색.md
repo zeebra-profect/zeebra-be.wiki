@@ -42,4 +42,10 @@ Sleep : 1s ~ 3s                                   Elastic 구성 : 1 cluster - 1
 
  따라서 AWS OpenSearch Service로 마이그레이션을 결정했다.
 
- 
+ ***
+
+### 노드의 개수에 따른 결과
+
+ 노드의 개수와 샤드의 배치에 따라 어떻게 결과가 변하는지에 대해 알아보기 위해 몇번의 테스트를 했다.
+
+[[1 Cordinater Node - 2 Data Node - 1 Primary shard - 1 Replica Node | 1-Cordinater-Node---2-Data-Node---1-Primary-shard---1-Replica-Node]]
