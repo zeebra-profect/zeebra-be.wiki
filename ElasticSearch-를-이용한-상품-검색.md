@@ -1,9 +1,5 @@
 ### ElasticSearch로 마이그레이션
 
- 첫 ElasticSearch를 활용한 상품 검색 은 `bool`쿼리의 `should`절에 검색 관련 쿼리(상품 이름, 카테고리 이름, 브랜드 이름 등)와 인기도 부스팅(리뷰 수, 좋아요 수)을 위한 `range`쿼리를 함께 포함하였다.
-
-
-
 ``` text
 목표 :                                            Test 환경 :
                                  
@@ -17,3 +13,12 @@ Sleep : 1s ~ 3s
 
 사용자 시나리오 : 1m : (0 ~ 50) -> 2m : (50 ~ 100) -> 3m : (100 ~ 100) -> 1m : (100 ~ 0)
 ```
+
+ 아래는 ElasticSearch를 사용한 검색 성능 테스트에 대한 그라파나 지표이다.
+ 
+
+<img width="994" height="342" alt="image" src="https://github.com/user-attachments/assets/2a8ea8c6-6aed-45ee-8327-0e5b59b6441c" />
+
+ 
+ 위의 지표에서처럼 P95가 252ms로 Full-Text-Search를 이용해 만든 검색보다 검색 결과의 정확성은 더 높으면서 검색 속도도 빠르게 나왔다.
+
