@@ -46,20 +46,20 @@ Sleep : 1s ~ 3s                                   Elastic 구성 : 1 cluster - 1
 
 ### 노드의 개수에 따른 결과
 
- 노드의 개수와 샤드의 배치에 따라 어떻게 결과가 변하는지에 대해 알아보기 위해 몇번의 테스트를 했다.
+ 노드의 개수와 샤드의 배치에 따라 어떻게 결과가 변하는지에 대해 알아보기 위해 몇번의 테스트를 했다.(상세 과정들에 대해서는 각 페이지에 정리해놨다)
 
 [[1 Cordinater Node - 2 Data Node - 1 Primary shard - 1 Replica Node | 1-Cordinater-Node---2-Data-Node---1-Primary-shard---1-Replica-Node]]
 
- VUS : 100 -> P95 168.02ms
+ #### VUS : 100 -> P95 168.02ms
 
 [[3 Data Node - 3 Primary shard - 1 Replica Node | 3-Data-Node---3-Primary-shard---1-Replica-Node]]
 
- VUS : 100 -> P95 84.75ms   VUS : 600 -> P95 2.31ms
+ #### VUS : 100 -> P95 84.75ms   VUS : 600 -> P95 2.31ms
 
 [[2 Cordinater Node - 3 Data Node - 3 Primary shard - 1 Replica Node | 2-Cordinater-Node---3-Data-Node---3-Primary-shard---1-Replica-Node]]
 
- VUS : 600 -> P95 1.22ms
+ #### VUS : 600 -> P95 1.22ms
 
 [[5 Data Node - 5 Primary shard - 1 Replica Node | 5-Data-Node---5-Primary-shard---1-Replica-Node]]
 
- VUS : 600 -> P95 1.03ms
+ #### VUS : 600 -> P95 1.03ms
