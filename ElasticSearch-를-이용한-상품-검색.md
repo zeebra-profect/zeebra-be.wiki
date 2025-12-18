@@ -50,8 +50,16 @@ Sleep : 1s ~ 3s                                   Elastic 구성 : 1 cluster - 1
 
 [[1 Cordinater Node - 2 Data Node - 1 Primary shard - 1 Replica Node | 1-Cordinater-Node---2-Data-Node---1-Primary-shard---1-Replica-Node]]
 
+ VUS : 100 -> P95 168.02ms
+
 [[3 Data Node - 3 Primary shard - 1 Replica Node | 3-Data-Node---3-Primary-shard---1-Replica-Node]]
+
+ VUS : 100 -> P95 84.75ms   VUS : 600 -> P95 2.31ms
 
 [[2 Cordinater Node - 3 Data Node - 3 Primary shard - 1 Replica Node | 2-Cordinater-Node---3-Data-Node---3-Primary-shard---1-Replica-Node]]
 
+ VUS : 600 -> P95 1.22ms
+
 [[5 Data Node - 5 Primary shard - 1 Replica Node | 5-Data-Node---5-Primary-shard---1-Replica-Node]]
+
+ VUS : 600 -> P95 1.03ms
