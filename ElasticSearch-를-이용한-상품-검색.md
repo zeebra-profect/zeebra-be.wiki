@@ -1,13 +1,15 @@
 ### ElasticSearch 도입
 
+
+
 ``` text
-목표 :
+목표 :                                                                                    Test 환경 :
+                                 
+VUS : 100                                                                                 WAS : EC2 / m5a.xlarge(4CPU, 16GIB)  
 
-VUS : 100
+P95 : 2s                                                                                  ElasticSearch : EC2 / m5.large(2vCPU, 8GIB)
 
-P95 : 2s
-
-Sleep : 1s ~ 3s
+Sleep : 1s ~ 3s                                       
 
 상품 데이터 개수 : 1000만
 
