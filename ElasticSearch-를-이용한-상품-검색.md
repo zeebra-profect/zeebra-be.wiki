@@ -74,5 +74,5 @@ Sleep : 1s ~ 3s                                   Elastic 구성 : 1 cluster - 1
 
  아래는 클러스터 구성에 대한 아키넥처 다이어그램이다.
 
-<img width="702" height="473" alt="image" src="https://github.com/user-attachments/assets/622c2c41-bf95-4951-8bb9-29175f1f6966" />
+<img width="687" height="460" alt="image" src="https://github.com/user-attachments/assets/974fd033-c431-462f-b6b3-c8afe49a7dbb" />
 
