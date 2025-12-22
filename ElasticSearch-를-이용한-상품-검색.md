@@ -101,4 +101,4 @@ Coordinator Node : m6g.2xlarge(8vCPU, 32GIB)
 
 <img width="994" height="347" alt="image" src="https://github.com/user-attachments/assets/6d1513bf-1cfa-481a-a0d3-583a9255b737" />
 
- 이렇게 스케일업과 스케일 아웃을 동시에 하여 1억개의 상품 데이터에 대한 600명 유저의 P95를 2s 이내인 1s 가 나올 수 있게 되었다.
+ 이렇게 스케일 업과 스케일 아웃을 동시에 하여 1억개의 상품 데이터에 대한 600명 유저의 P95를 2s 이내인 1s 가 나올 수 있게 되었다.
