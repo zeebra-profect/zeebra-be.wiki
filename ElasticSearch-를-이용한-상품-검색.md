@@ -97,7 +97,8 @@ Coordinator Node : m6g.2xlarge(8vCPU, 32GIB)
 
  데이터 노드는 CPU코어의 수에 비례하게 스레드의 수가 생성되기 때문에 비교적 높은 16코어의 CPU를 사용하였다.
 
- 아래는 해당 클러스터 구성으로 1억개의 상품 데이터에 대한 VUS 600의 부하테스트를 실행하였다.
+ 아래는 해당 클러스터 구성으로 1억개의 상품 데이터에 대한 VUS 600의 부하테스트에 대한 그라파나 지표이다.
 
 <img width="994" height="347" alt="image" src="https://github.com/user-attachments/assets/6d1513bf-1cfa-481a-a0d3-583a9255b737" />
 
+ 이렇게 스케일업과 스케일 아웃을 동시에 하여 1억개의 상품 데이터에 대한 600명 유저의 P95를 2s 이내인 1s 가 나올 수 있게 되었다.
