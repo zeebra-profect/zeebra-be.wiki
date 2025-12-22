@@ -9,7 +9,7 @@
 
 
 ***
-### ❓ 왜 Full-Text-Search를 사용했는가?
+### ❓Full-Text-Search를 사용한 이유
  SQL의 %LIKE% 연산자는 문자열 패턴에 대해서만 매칭을 한다.
 
  또한 인덱스를 타지 못하고 매 요청마다 수천만건의 데이터에 대해 Full-Table-Scan이 일어나는데, 이는 상품 조회에 맞지 않는 설계라고 생각했다.
@@ -21,7 +21,7 @@
 
 
 ***
-### ❓ 왜 PostgreSQL을 사용했는가?
+### ❓PostgreSQL을 사용한 이유
  PostgreSQL의 옵티마이저는 다른 연산자들과 같이 Full-Text-Search도 하나의 비용으로 계산하여 처리하기 때문에 실행 계획이 안정적이다.
 
  반면 MySQL의 경우 Full-Text-Search를 특수 연산자로 취급해 limit이 바뀌거나 데이터의 양이 변경될 때마다 실행계획이 쉽게 바뀌는 문제가 생기게 된다.
@@ -130,9 +130,7 @@ Sleep : 1s
 
  정리하자면 HikariCP Pool 기본값이 10개인데 요청이 너무 많아서 대기하다 오류가 나게 된 것이다.
 
- HikariCP Pool이 적어서 문제라면 늘리면 되지 않는가?
-
- 기본값 10에서 50으로 늘렸다.
+ 떄문에 HikariCP Pool을 기본값 10에서 50으로 늘렸다.
 
 
 <img width="994" height="348" alt="image" src="https://github.com/user-attachments/assets/15bfe725-b808-48ba-b88c-4af019f59079" />
@@ -170,11 +168,11 @@ LIMIT 10;
 
 
  위의 실행 계획을 보면 `Worker 0` 과 `Worker 1` 에서 메모리가 부족하여 디스크 I/O 가 일어나는 걸 확인할 수 있다.
- 
- 메모리가 부족하여 문제가 생긴다면 메모리를 늘리면 되지 않는가?
 
- 검색 로직을 실행할 때 PostgreSQL의 `work_mem`을 기본값인 4MB에서 8MB로 늘렸다.
 
+ 때문에 검색 로직을 실행할 때 PostgreSQL의 `work_mem`을 기본값인 4MB에서 8MB로 늘렸다.
+
+ 아래는 메모리를 늘린 후 실행한 쿼리 실행 계획이다.
 
 <img width="994" height="500" alt="image" src="https://github.com/user-attachments/assets/45374996-43c5-4ff3-af2f-560446878b07" />
 
