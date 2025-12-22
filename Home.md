@@ -11,5 +11,7 @@
 
 <img width="868" height="90" alt="image" src="https://github.com/user-attachments/assets/ff62eae1-c569-4077-93ac-e52440e8315c" />
  <출처 : https://fashionbiz.co.kr/article/221474>
+
+
 - [[PostgreSQL 의 Full-Text-Search 를 이용한 상품 검색 | PostgreSQL-의-Full-Text-Search-를-이용한-상품-검색]]
 - [[ElasticSearch 를 이용한 상품 검색 | ElasticSearch-를-이용한-상품-검색]]
