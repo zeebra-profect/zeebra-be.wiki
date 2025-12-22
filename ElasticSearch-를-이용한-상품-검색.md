@@ -66,13 +66,38 @@ Sleep : 1s ~ 3s                                   Elastic 구성 : 1 cluster - 1
 
  ##### Result : [VUS : 600 -> P95 1.03ms]
 
- 해당 테스트를 통해 많은 양의 요청을 분산처리 하기 위해서는 코디네이터 노드와 데이터 노드의 적절한 조합이 필요하다는걸 확인했다.
 
- 기존에 목표한 P95에는 충족하지만 테스트를 하는 동안 상품 데이터 규모가 적다고 판단했다.
+ 테스트 결과 기존에 목표한 P95에는 충족하지만 테스트를 하는 동안 상품 데이터 규모가 적다고 판단했다.
 
  따라서 1억개의 상품 데이터에 대한 부하 테스트를 목표로 클러스터를 구성하였다.
 
- 아래는 클러스터 구성에 대한 아키넥처 다이어그램이다.
+ 기존 5개의 데이터 노드에서 1s 정도의 성능을 확인한것과 2개의 코디네이터 노드가 있을 때 성능이 향상되는것을 기반으로 3개의 마스터 노드, 3개의 코디네이터 노드, 6개의 데이터 노드로 클러스터를 구성하였다.
+
+ 아래는 클러스터 구성에 대한 아키텍처 다이어그램이다.
 
 <img width="687" height="460" alt="image" src="https://github.com/user-attachments/assets/974fd033-c431-462f-b6b3-c8afe49a7dbb" />
+
+ 하지만 데이터의 양이 기존보다 10배 늘어나는것에 비해 노드의 수만 늘리는것 만으로는 부족하다고 생각하여 스케일업까지 설정하였다.
+
+``` text
+
+Test 환경:
+
+WAS : EC2 / m5a.xlarge(4CPU, 16GiB)
+
+Opensearch Service :
+
+Data Node : r7g.4xlarge(16vCPU, 128GIB)
+
+Master Node : c7g.2xlarge(8vCPU, 16GIB)
+
+Coordinator Node : m6g.2xlarge(8vCPU, 32GIB)
+
+```
+
+ 데이터 노드는 CPU코어의 수에 비례하게 스레드의 수가 생성되기 때문에 비교적 높은 16코어의 CPU를 사용하였다.
+
+ 아래는 해당 클러스터 구성으로 1억개의 상품 데이터에 대한 VUS 600의 부하테스트를 실행하였다.
+
+<img width="994" height="347" alt="image" src="https://github.com/user-attachments/assets/6d1513bf-1cfa-481a-a0d3-583a9255b737" />
 
