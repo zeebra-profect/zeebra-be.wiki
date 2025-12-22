@@ -10,7 +10,7 @@
  피크 타임의 동시 접속자를  `(하루 평균 100명의 사용자) X (6배)` 하여 `600명`을 목표로 잡았습니다.
 
 <img width="868" height="90" alt="image" src="https://github.com/user-attachments/assets/ff62eae1-c569-4077-93ac-e52440e8315c" />
- 출처 : https://fashionbiz.co.kr/article/221474
+  출처 : https://fashionbiz.co.kr/article/221474
 
 ***
 #### 상품 성능 개선
