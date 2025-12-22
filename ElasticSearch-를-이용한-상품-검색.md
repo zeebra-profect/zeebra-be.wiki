@@ -48,21 +48,21 @@ Sleep : 1s ~ 3s                                   Elastic 구성 : 1 cluster - 1
 
  노드의 개수와 샤드의 배치에 따라 어떻게 결과가 변하는지에 대해 알아보기 위해 몇번의 테스트를 했다.(상세 과정들에 대해서는 각 페이지에 정리해놨다)
 
- 1 Coordinator Node - 2 Data Node - 1 Primary shard - 1 Replica shard
+ #### 1 Coordinator Node - 2 Data Node - 1 Primary shard - 1 Replica shard
 
- #### VUS : 100 -> P95 168.02ms
+ ##### VUS : 100 -> P95 168.02ms
 
- 3 Data Node - 3 Primary shard - 1 Replica shard
+ #### 3 Data Node - 3 Primary shard - 1 Replica shard
 
- #### VUS : 100 -> P95 84.75ms   VUS : 600 -> P95 2.31ms
+ ##### VUS : 100 -> P95 84.75ms   VUS : 600 -> P95 2.31ms
 
- 2 Coordinator Node - 3 Data Node - 3 Primary shard - 1 Replica shard
+ #### 2 Coordinator Node - 3 Data Node - 3 Primary shard - 1 Replica shard
 
- #### VUS : 600 -> P95 1.22ms
+ ##### VUS : 600 -> P95 1.22ms
 
-[[5 Data Node - 5 Primary shard - 1 Replica shard | 5-Data-Node---5-Primary-shard---1-Replica-shard]]
+ #### 5 Data Node - 5 Primary shard - 1 Replica shard
 
- #### VUS : 600 -> P95 1.03ms
+ ##### VUS : 600 -> P95 1.03ms
 
  해당 테스트를 통해 많은 양의 요청을 분산처리 하기 위해서는 코디네이터 노드와 데이터 노드의 적절한 조합이 필요하다는걸 확인했다.
 
