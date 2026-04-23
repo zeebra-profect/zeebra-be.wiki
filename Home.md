@@ -21,7 +21,8 @@
 - [[ElasticSearch 를 이용한 상품 검색 | ElasticSearch-를-이용한-상품-검색]]
 
 
-*** 채팅 서비스 구현 및 고도화
+*** 
+#### 채팅 서비스 구현 및 고도화
 <html><head></head><body><h1>실시간 채팅 서비스 구현 및 성능 개선</h1>
 <blockquote>
 <p>Spring Boot + WebSocket(SockJS + STOMP) 기반 실시간 채팅 서비스를 구현하고,
